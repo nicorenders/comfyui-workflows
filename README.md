@@ -30,6 +30,7 @@ Free, ready-to-run ComfyUI workflows from the **Nico Renders** YouTube channel: 
 | 11 | [ComfyUI Product Photography: Put Your Product in Any Scene (Free)](workflows/product-photo-any-scene/) | [`workflow.json`](workflows/product-photo-any-scene/workflow.json) | [Watch](https://www.youtube.com/watch?v=GWTWn7wdSBg) |
 | 12 | [ComfyUI Text to Video on a Single RTX 3090: Turn Words into a Video for Free (Wan 2.2)](workflows/wan22-text-to-video/) | [`workflow.json`](workflows/wan22-text-to-video/workflow.json) | [Watch](https://www.youtube.com/watch?v=CcKgUpOXhqc) |
 | 13 | [ComfyUI Image to Video: Turn a Picture into a Video for Free (Wan 2.2)](workflows/wan22-image-to-video/) | [`workflow.json`](workflows/wan22-image-to-video/workflow.json) | [Watch](https://www.youtube.com/watch?v=-MWc8XQQOm4) |
+| 14 | [Does It Sing What You Type? ACE Music V1 Flash in ComfyUI](workflows/ace-music-v1-flash/) | [`workflow.json`](workflows/ace-music-v1-flash/workflow.json) | [Watch](https://www.youtube.com/watch?v=ZHF-VPDsWEk) |
 
 Each folder also has a short README with the models used and notes from the tutorial.
 
