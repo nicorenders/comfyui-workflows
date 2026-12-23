@@ -31,6 +31,8 @@ Free, ready-to-run ComfyUI workflows from the **Nico Renders** YouTube channel: 
 | 12 | [ComfyUI Text to Video on a Single RTX 3090: Turn Words into a Video for Free (Wan 2.2)](workflows/wan22-text-to-video/) | [`workflow.json`](workflows/wan22-text-to-video/workflow.json) | [Watch](https://www.youtube.com/watch?v=CcKgUpOXhqc) |
 | 13 | [ComfyUI Image to Video: Turn a Picture into a Video for Free (Wan 2.2)](workflows/wan22-image-to-video/) | [`workflow.json`](workflows/wan22-image-to-video/workflow.json) | [Watch](https://www.youtube.com/watch?v=-MWc8XQQOm4) |
 | 14 | [Does It Sing What You Type? ACE Music V1 Flash in ComfyUI](workflows/ace-music-v1-flash/) | [`workflow.json`](workflows/ace-music-v1-flash/workflow.json) | [Watch](https://www.youtube.com/watch?v=ZHF-VPDsWEk) |
+| 15 | [Can You Pick the Last Frame? Wan 2.2 First and Last Frame in ComfyUI](workflows/wan22-first-last-frame/) | [`workflow-2.json`](workflows/wan22-first-last-frame/workflow-2.json), [`workflow.json`](workflows/wan22-first-last-frame/workflow.json) | [Watch](https://www.youtube.com/watch?v=Rs5asL74Ygk) |
+| 16 | [Can One Line Move the Camera? Wan 2.2 Camera Prompts in ComfyUI](workflows/wan22-camera-prompts/) | [`workflow-2.json`](workflows/wan22-camera-prompts/workflow-2.json), [`workflow.json`](workflows/wan22-camera-prompts/workflow.json) | [Watch](https://www.youtube.com/watch?v=8ywPTfzwZoE) |
 
 Each folder also has a short README with the models used and notes from the tutorial.
 
