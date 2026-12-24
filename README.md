@@ -11,7 +11,7 @@ Free, ready-to-run ComfyUI workflows from the **Nico Renders** YouTube channel: 
 2. Drag and drop the `.json` file onto the ComfyUI canvas, or use **Workflow → Open**.
 3. Download the models listed in the workflow's **Model Links** note and put them in the folders it names.
 4. If a workflow uses a **Load Image** node, upload your own picture there.
-5. If ComfyUI reports missing nodes, update ComfyUI to a recent version. These workflows use built-in ComfyUI nodes only.
+5. If ComfyUI reports missing nodes, update ComfyUI to a recent version. The workflows use built-in ComfyUI nodes only, with one exception: `h3-anyflow-4step.json` needs the AnyFlow 2.0 custom node (its folder's README says how).
 
 ## Workflows
 
@@ -33,6 +33,7 @@ Free, ready-to-run ComfyUI workflows from the **Nico Renders** YouTube channel: 
 | 14 | [Does It Sing What You Type? ACE Music V1 Flash in ComfyUI](workflows/ace-music-v1-flash/) | [`workflow.json`](workflows/ace-music-v1-flash/workflow.json) | [Watch](https://www.youtube.com/watch?v=ZHF-VPDsWEk) |
 | 15 | [Can You Pick the Last Frame? Wan 2.2 First and Last Frame in ComfyUI](workflows/wan22-first-last-frame/) | [`workflow-2.json`](workflows/wan22-first-last-frame/workflow-2.json), [`workflow.json`](workflows/wan22-first-last-frame/workflow.json) | [Watch](https://www.youtube.com/watch?v=Rs5asL74Ygk) |
 | 16 | [Can One Line Move the Camera? Wan 2.2 Camera Prompts in ComfyUI](workflows/wan22-camera-prompts/) | [`workflow-2.json`](workflows/wan22-camera-prompts/workflow-2.json), [`workflow.json`](workflows/wan22-camera-prompts/workflow.json) | [Watch](https://www.youtube.com/watch?v=8ywPTfzwZoE) |
+| 17 | [MiniMax H3 on One RTX 3090: 9 Minutes Down to 2.5](workflows/minimax-h3-fast-3090/) | [`h3-anyflow-4step.json`](workflows/minimax-h3-fast-3090/h3-anyflow-4step.json), [`h3-turbo-4step-euler.json`](workflows/minimax-h3-fast-3090/h3-turbo-4step-euler.json) | [Watch](https://www.youtube.com/watch?v=4z5id3ZE6Rc) |
 
 Each folder also has a short README with the models used and notes from the tutorial.
 
