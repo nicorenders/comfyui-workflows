@@ -1,6 +1,6 @@
 # Make Wan 2.2 Faster in ComfyUI Without Losing the Motion
 
-▶️ Tutorial: [Make Wan 2.2 Faster in ComfyUI Without Losing the Motion](https://www.youtube.com/watch?v=W4pMKzdYqe4), out on 28 December 2026
+▶️ Tutorial: [Make Wan 2.2 Faster in ComfyUI Without Losing the Motion](https://www.youtube.com/watch?v=bOIVnDtK3v0), out on 28 December 2026
 
 ## Files
 
