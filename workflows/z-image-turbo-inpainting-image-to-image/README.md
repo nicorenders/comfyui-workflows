@@ -1,5 +1,7 @@
 # ComfyUI Inpainting and Image to Image for Beginners (Free, Z-Image-Turbo)
 
+> Local inpainting needs an extra 2 GB file on top of Z-Image-Turbo. No GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI Inpainting and Image to Image for Beginners (Free, Z-Image-Turbo)](https://www.youtube.com/watch?v=8iFJ8eoyTDM)
 
 ## Files

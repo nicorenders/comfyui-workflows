@@ -1,5 +1,7 @@
 # Can You Pick the Last Frame? Wan 2.2 First and Last Frame in ComfyUI
 
+> I ran this Wan 2.2 14B first-and-last-frame workflow on a 24 GB RTX 3090. Don't have a 24 GB GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Can You Pick the Last Frame? Wan 2.2 First and Last Frame in ComfyUI](https://www.youtube.com/watch?v=Rs5asL74Ygk)
 
 ## Files

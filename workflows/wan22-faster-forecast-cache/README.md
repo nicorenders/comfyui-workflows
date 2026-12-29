@@ -1,5 +1,7 @@
 # Make Wan 2.2 Faster in ComfyUI Without Losing the Motion
 
+> The full 20-step Wan 2.2 render took 10 min 25 s on my 24 GB RTX 3090. Don't have a 24 GB GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico), which runs ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Make Wan 2.2 Faster in ComfyUI Without Losing the Motion](https://www.youtube.com/watch?v=bOIVnDtK3v0), out on 28 December 2026
 
 ## Files

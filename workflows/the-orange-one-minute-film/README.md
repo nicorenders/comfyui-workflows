@@ -1,5 +1,7 @@
 # I Made a One-Minute AI Film on One RTX 3090: The Orange
 
+> Each take for this film took about 4.5 to 10 minutes on my 24 GB RTX 3090. Don't have a 24 GB GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico), which runs ComfyUI workflows in your browser *(affiliate link; MiniMax's licence still applies)*.
+
 ▶️ Tutorial: [I Made a One-Minute AI Film on One RTX 3090. Here's What It Cost](https://www.youtube.com/watch?v=YXRtShE_vGc), out on 6 January 2027
 
 ## Files

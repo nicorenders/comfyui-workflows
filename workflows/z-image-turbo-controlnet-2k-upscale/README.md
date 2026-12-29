@@ -1,5 +1,7 @@
 # ComfyUI ControlNet + 2K Upscale (Free, Z-Image-Turbo)
 
+> ControlNet and 2K upscaling add about 3.2 GB of files to Z-Image-Turbo. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI ControlNet + 2K Upscale (Free, Z-Image-Turbo)](https://www.youtube.com/watch?v=ofNKDLTVF1A)
 
 ## Files

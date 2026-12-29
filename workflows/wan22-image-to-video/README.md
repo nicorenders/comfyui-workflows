@@ -1,5 +1,7 @@
 # ComfyUI Image to Video: Turn a Picture into a Video for Free (Wan 2.2)
 
+> A five-second image-to-video clip took about four and a half minutes on my 24 GB card. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI Image to Video: Turn a Picture into a Video for Free (Wan 2.2)](https://www.youtube.com/watch?v=-MWc8XQQOm4)
 
 ## Files

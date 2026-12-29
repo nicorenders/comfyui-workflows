@@ -1,5 +1,7 @@
 # Nico Renders — Free ComfyUI Workflows
 
+> This collection is free to use on your own computer. If you don't have a local GPU, [Comfy Cloud](https://www.comfy.org?via=nico) runs ComfyUI workflows in your browser *(affiliate link)*.
+
 Free, ready-to-run ComfyUI workflows from the **Nico Renders** YouTube channel: local AI image generation, image editing, inpainting, ControlNet, upscaling, product photos, and image-to-video.
 
 - ▶️ YouTube: [@nicorenders](https://www.youtube.com/@nicorenders)

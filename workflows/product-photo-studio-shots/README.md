@@ -1,5 +1,7 @@
 # Free AI Product Photography in ComfyUI (Studio Shots on Your Own PC)
 
+> I made these studio shots four at a time on a 24 GB card. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Free AI Product Photography in ComfyUI (Studio Shots on Your Own PC)](https://www.youtube.com/watch?v=_IlnufXPWZc)
 
 ## Files

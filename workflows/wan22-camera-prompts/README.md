@@ -1,5 +1,7 @@
 # Can One Line Move the Camera? Wan 2.2 Camera Prompts in ComfyUI
 
+> These Wan 2.2 camera tests peaked at about 23 GB of VRAM. Don't have a 24 GB GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Can One Line Move the Camera? Wan 2.2 Camera Prompts in ComfyUI](https://www.youtube.com/watch?v=8ywPTfzwZoE)
 
 ## Files

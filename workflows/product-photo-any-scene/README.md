@@ -1,5 +1,7 @@
 # ComfyUI Product Photography: Put Your Product in Any Scene (Free)
 
+> This product-scene workflow needs about 24 GB of model files locally. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI Product Photography: Put Your Product in Any Scene (Free)](https://www.youtube.com/watch?v=GWTWn7wdSBg)
 
 ## Files

@@ -1,5 +1,7 @@
 # Remove and Replace a Product Photo Background in ComfyUI (Free, Product Untouched)
 
+> Replacing a background here takes several models, including Z-Image-Turbo, BiRefNet and an inpainting model. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Remove and Replace a Product Photo Background in ComfyUI (Free, Product Untouched)](https://www.youtube.com/watch?v=25vBSj7tOWU)
 
 ## Files

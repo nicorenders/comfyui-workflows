@@ -1,5 +1,7 @@
 # How to Use a LoRA in ComfyUI (Free, Z-Image-Turbo)
 
+> Before you download the Z-Image-Turbo base files and a LoRA: if you don't have a local GPU, you can try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [How to Use a LoRA in ComfyUI (Free, Z-Image-Turbo)](https://www.youtube.com/watch?v=wKV7w_RfvF8)
 
 ## Files

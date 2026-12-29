@@ -1,5 +1,7 @@
 # How to Use ComfyUI: A Beginner's Guide (Free, Z-Image-Turbo)
 
+> Just learning ComfyUI and don't have a GPU? [Comfy Cloud](https://www.comfy.org?via=nico) lets you work with ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [How to Use ComfyUI: A Beginner's Guide (Free, Z-Image-Turbo)](https://www.youtube.com/watch?v=8Rl-e7XmJGg)
 
 ## Files

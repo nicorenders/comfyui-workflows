@@ -1,5 +1,7 @@
 # ComfyUI Text to Video on a Single RTX 3090: Turn Words into a Video for Free (Wan 2.2)
 
+> One five-second text-to-video clip took just under four minutes on my RTX 3090. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI Text to Video on a Single RTX 3090: Turn Words into a Video for Free (Wan 2.2)](https://www.youtube.com/watch?v=CcKgUpOXhqc)
 
 ## Files

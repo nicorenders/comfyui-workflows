@@ -1,5 +1,7 @@
 # ComfyUI Text to Image in 3 Minutes (Free Beginner Guide)
 
+> Making your first image locally needs about 21 GB of disk space for the model files and a graphics card. No GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI Text to Image in 3 Minutes (Free Beginner Guide)](https://www.youtube.com/watch?v=8QnF7OGU2m0)
 
 ## Files

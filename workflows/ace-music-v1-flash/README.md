@@ -1,5 +1,7 @@
 # Does It Sing What You Type? ACE Music V1 Flash in ComfyUI
 
+> ACE Music used under 9 GB of VRAM in my test, but it still ran on a graphics card. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Does It Sing What You Type? ACE Music V1 Flash in ComfyUI](https://www.youtube.com/watch?v=ZHF-VPDsWEk)
 
 ## Files

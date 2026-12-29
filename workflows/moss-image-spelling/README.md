@@ -1,5 +1,7 @@
 # ComfyUI MOSS-Image: AI Pictures That Spell What You Ask (Free)
 
+> MOSS-Image used a little over 13 GB of video memory in my tests. No local GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI image workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [ComfyUI MOSS-Image: AI Pictures That Spell What You Ask (Free)](https://www.youtube.com/watch?v=dU8oMij_F7Y)
 
 ## Files

@@ -1,5 +1,7 @@
 # Workflows
 
+> Before downloading a workflow: if you don't have a local GPU, you can try running ComfyUI workflows in your browser with [Comfy Cloud](https://www.comfy.org?via=nico) *(affiliate link)*.
+
 Each tutorial has its own subfolder, named after the tutorial slug:
 
 ```

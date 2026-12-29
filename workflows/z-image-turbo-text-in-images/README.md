@@ -1,5 +1,7 @@
 # This Free AI Model Can Write: Text in AI Images with ComfyUI (Z-Image-Turbo)
 
+> I ran Z-Image-Turbo four pictures at a time on a 24 GB card for these text tests. No GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico) to run ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [This Free AI Model Can Write: Text in AI Images with ComfyUI (Z-Image-Turbo)](https://www.youtube.com/watch?v=dbgFMap4_vk)
 
 ## Files

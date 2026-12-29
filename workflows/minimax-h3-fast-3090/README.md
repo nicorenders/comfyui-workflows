@@ -1,5 +1,7 @@
 # MiniMax H3 on One RTX 3090: 9 Minutes Down to 2.5
 
+> MiniMax H3 used about 23 GB of VRAM in my tests, even with the speed add-ons. Don't have a 24 GB GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico), which runs ComfyUI workflows without a local GPU *(affiliate link; MiniMax's licence still applies)*.
+
 ▶️ Tutorial: [MiniMax H3 on One RTX 3090: 9 Minutes Down to 2.5](https://www.youtube.com/watch?v=4z5id3ZE6Rc)
 
 ## Files

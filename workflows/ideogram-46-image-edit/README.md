@@ -1,5 +1,7 @@
 # Edit a Picture by Typing: Ideogram 4.6 in ComfyUI (Free, On Your Own PC)
 
+> These Ideogram 4.6 edits used about four fifths of my 24 GB GPU. Don't have a 24 GB GPU? Try [Comfy Cloud](https://www.comfy.org?via=nico), which runs ComfyUI workflows in your browser *(affiliate link)*.
+
 ▶️ Tutorial: [Edit a Picture by Typing: Ideogram 4.6 in ComfyUI (Free, On Your Own PC)](https://www.youtube.com/watch?v=FDTHwbgcXL4)
 
 ## Files
