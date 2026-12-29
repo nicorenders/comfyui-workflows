@@ -35,6 +35,7 @@ Free, ready-to-run ComfyUI workflows from the **Nico Renders** YouTube channel: 
 | 16 | [Can One Line Move the Camera? Wan 2.2 Camera Prompts in ComfyUI](workflows/wan22-camera-prompts/) | [`workflow-2.json`](workflows/wan22-camera-prompts/workflow-2.json), [`workflow.json`](workflows/wan22-camera-prompts/workflow.json) | [Watch](https://www.youtube.com/watch?v=8ywPTfzwZoE) |
 | 17 | [MiniMax H3 on One RTX 3090: 9 Minutes Down to 2.5](workflows/minimax-h3-fast-3090/) | [`h3-anyflow-4step.json`](workflows/minimax-h3-fast-3090/h3-anyflow-4step.json), [`h3-turbo-4step-euler.json`](workflows/minimax-h3-fast-3090/h3-turbo-4step-euler.json) | [Watch](https://www.youtube.com/watch?v=4z5id3ZE6Rc) |
 | 18 | [Make Wan 2.2 Faster in ComfyUI Without Losing the Motion](workflows/wan22-faster-forecast-cache/) | [`wan22-i2v-forecast-cache.json`](workflows/wan22-faster-forecast-cache/wan22-i2v-forecast-cache.json), [`wan22-i2v-slow-start-fast-finish.json`](workflows/wan22-faster-forecast-cache/wan22-i2v-slow-start-fast-finish.json) | [Watch](https://www.youtube.com/watch?v=bOIVnDtK3v0) (from 28 Dec 2026) |
+| 19 | [I Made a One-Minute AI Film on One RTX 3090. Here's What It Cost](workflows/the-orange-one-minute-film/) | [`the-orange-minimax-h3-i2v.json`](workflows/the-orange-one-minute-film/the-orange-minimax-h3-i2v.json) | [Watch](https://www.youtube.com/watch?v=YXRtShE_vGc) (from 6 Jan 2027) |
 
 Each folder also has a short README with the models used and notes from the tutorial.
 

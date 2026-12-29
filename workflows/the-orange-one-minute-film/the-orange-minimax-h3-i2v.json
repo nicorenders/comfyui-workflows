@@ -1,0 +1,1613 @@
+{
+  "id": "5914b545-eb41-4eb0-a371-4a067d2523a1",
+  "revision": 0,
+  "last_node_id": 14,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": "unet",
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        60
+      ],
+      "size": [
+        480,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": "clip",
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        350
+      ],
+      "size": [
+        480,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": "vae",
+      "type": "VAELoader",
+      "pos": [
+        0,
+        520
+      ],
+      "size": [
+        480,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2,
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": "avae",
+      "type": "VAELoader",
+      "pos": [
+        0,
+        640
+      ],
+      "size": [
+        480,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": "cond",
+      "type": "MiniMaxH3ImageToVideo",
+      "pos": [
+        1060,
+        330
+      ],
+      "size": [
+        560,
+        370
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageToVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "length",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "first_frame",
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "last_frame",
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            14
+          ]
+        },
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "widgets_values": [
+        "integrated_multimodal_description:\n[Shot 1] Live-action, one continuous side shot of an old green bicycle leaning against a honey-coloured stone wall. One orange lies on the stone ground in front of the front wheel, on the left. In the first moment it starts to roll to the right, fast, turning over and over. It passes from the front wheel on the left to the back wheel on the right in less than one second and rolls on out of the picture on the right. The bicycle stands still on its two round wheels, and the lane lies quiet in the sun. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling over uneven stone, then only birds and light wind in a quiet lane.\n\nnon_diegetic_music:\nN/A",
+        1344,
+        768,
+        124
+      ],
+      "widgets_values_named": {
+        "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, one continuous side shot of an old green bicycle leaning against a honey-coloured stone wall. One orange lies on the stone ground in front of the front wheel, on the left. In the first moment it starts to roll to the right, fast, turning over and over. It passes from the front wheel on the left to the back wheel on the right in less than one second and rolls on out of the picture on the right. The bicycle stands still on its two round wheels, and the lane lies quiet in the sun. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling over uneven stone, then only birds and light wind in a quiet lane.\n\nnon_diegetic_music:\nN/A",
+        "width": 1344,
+        "height": 768,
+        "length": 124
+      }
+    },
+    {
+      "id": "dec",
+      "type": "VAEDecode",
+      "pos": [
+        2080,
+        60
+      ],
+      "size": [
+        320,
+        46
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 4
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adec",
+      "type": "VAEDecodeAudio",
+      "pos": [
+        2080,
+        180
+      ],
+      "size": [
+        320,
+        46
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 6
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "type": "CreateVideo",
+      "pos": [
+        2080,
+        300
+      ],
+      "size": [
+        320,
+        174
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 9
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "chroma_subsampling",
+          "name": "chroma_subsampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "chroma_subsampling"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        24,
+        8,
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": 8,
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": "save",
+      "type": "SaveVideo",
+      "pos": [
+        2460,
+        60
+      ],
+      "size": [
+        760,
+        640
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 10
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "video/the_orange",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/the_orange",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": "lora",
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        0,
+        200
+      ],
+      "size": [
+        480,
+        82
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            12,
+            13
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": "sched",
+      "type": "BasicScheduler",
+      "pos": [
+        1680,
+        60
+      ],
+      "size": [
+        340,
+        106
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "SIGMAS",
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1
+      }
+    },
+    {
+      "id": "sampler",
+      "type": "KSamplerSelect",
+      "pos": [
+        1680,
+        320
+      ],
+      "size": [
+        340,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "inputs": [
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "SAMPLER",
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    {
+      "id": "guide",
+      "type": "BasicGuider",
+      "pos": [
+        1680,
+        210
+      ],
+      "size": [
+        340,
+        46
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "GUIDER",
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "type": "RandomNoise",
+      "pos": [
+        1680,
+        430
+      ],
+      "size": [
+        340,
+        82
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [
+        {
+          "localized_name": "noise_seed",
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "NOISE",
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "widgets_values": [
+        101,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 101,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": "samp",
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1680,
+        570
+      ],
+      "size": [
+        340,
+        106
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "inputs": [
+        {
+          "localized_name": "noise",
+          "name": "noise",
+          "type": "NOISE",
+          "link": 15
+        },
+        {
+          "localized_name": "guider",
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 16
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 17
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 18
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "output",
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            4,
+            6
+          ]
+        },
+        {
+          "localized_name": "denoised_output",
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "type": "LoadImage",
+      "pos": [
+        540,
+        330
+      ],
+      "size": [
+        460,
+        370
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "the-orange-start-08.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "the-orange-start-08.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -640,
+        -20
+      ],
+      "size": [
+        580,
+        760
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Read this first",
+      "widgets_values": [
+        "## The Orange: one shot, ready to run\n\nThis is the graph that made the clips of the film. It is set to **shot 8, the bicycle**, with the same picture, words, seed and settings as in the film.\n\n**To make another shot:** load its start picture, copy its words from the notes below into the prompt, and set the seed and the steps the note names.\n\n**For the 20-step shots:** click the LoRA node, press Ctrl+B (bypass), and set **steps** to 20.\n\nEvery prompt begins with \"[Shot 1]\". That is the way H3 wants its text: one clip, one shot. Keep the three headings too (`integrated_multimodal_description`, `overall_soundscape`, `non_diegetic_music`): H3 wants its text in that form.\n\nBuilt-in nodes only. Size 1344 x 768, 124 frames at 24 a second, about 5 seconds, with sound.\n\nThe clip comes out as the model makes it. Pace, colour and part of the sound were changed afterwards in the edit; the tutorial's description lists what was changed.\n\n### Five files\n\n- models/diffusion_models: [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) (21.0 GB)\n- models/text_encoders: [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) (15.7 GB)\n- models/vae: [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) (2.8 GB)\n- models/vae: [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) (0.6 GB)\n- models/loras: [minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors) (2.1 GB)\n\n### Licence\n\nMiniMax H3's free licence does not cover the US, the EU, the UK or South Korea. There you need a licence from MiniMax first."
+      ],
+      "widgets_values_named": {
+        "text": "## The Orange: one shot, ready to run\n\nThis is the graph that made the clips of the film. It is set to **shot 8, the bicycle**, with the same picture, words, seed and settings as in the film.\n\n**To make another shot:** load its start picture, copy its words from the notes below into the prompt, and set the seed and the steps the note names.\n\n**For the 20-step shots:** click the LoRA node, press Ctrl+B (bypass), and set **steps** to 20.\n\nEvery prompt begins with \"[Shot 1]\". That is the way H3 wants its text: one clip, one shot. Keep the three headings too (`integrated_multimodal_description`, `overall_soundscape`, `non_diegetic_music`): H3 wants its text in that form.\n\nBuilt-in nodes only. Size 1344 x 768, 124 frames at 24 a second, about 5 seconds, with sound.\n\nThe clip comes out as the model makes it. Pace, colour and part of the sound were changed afterwards in the edit; the tutorial's description lists what was changed.\n\n### Five files\n\n- models/diffusion_models: [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) (21.0 GB)\n- models/text_encoders: [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) (15.7 GB)\n- models/vae: [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) (2.8 GB)\n- models/vae: [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) (0.6 GB)\n- models/loras: [minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors) (2.1 GB)\n\n### Licence\n\nMiniMax H3's free licence does not cover the US, the EU, the UK or South Korea. There you need a licence from MiniMax first."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "MarkdownNote",
+      "pos": [
+        -640,
+        880
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 1: The town at sunrise",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-01.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous wide shot from across a quiet valley at sunrise. An old hillside town of honey-coloured stone houses climbs a steep hill, high on the left and low on the right, and a long stone stairway runs down between the houses to a small square. The houses stand still. A few swallows cross the clear sky from left to right, and a thin thread of smoke rises from one chimney. The camera moves very slowly and evenly toward the town. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nBirds at sunrise, one far church bell, light wind over a valley.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-01.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous wide shot from across a quiet valley at sunrise. An old hillside town of honey-coloured stone houses climbs a steep hill, high on the left and low on the right, and a long stone stairway runs down between the houses to a small square. The houses stand still. A few swallows cross the clear sky from left to right, and a thin thread of smoke rises from one chimney. The camera moves very slowly and evenly toward the town. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nBirds at sunrise, one far church bell, light wind over a valley.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 3,
+      "type": "MarkdownNote",
+      "pos": [
+        135,
+        880
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 2: The bag tears",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-02.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous shot at hip height on an old stone market square. A person in a long beige linen coat holds a full brown paper bag of oranges in one hand. The lower right corner of the bag is torn, and one orange sits halfway out of the tear. In the first moment the paper gives way and the orange falls straight down to the stone slabs in a blink. The camera tips down with it. The orange makes one small hop and rolls away quickly to the right, turning over and over, until it leaves the picture on the right within two seconds. The person's other hand closes over the torn corner and holds the other oranges in the bag. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nPaper tearing, one soft thud of fruit on stone, the orange rolling over the slabs, a quiet market far away.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-02.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous shot at hip height on an old stone market square. A person in a long beige linen coat holds a full brown paper bag of oranges in one hand. The lower right corner of the bag is torn, and one orange sits halfway out of the tear. In the first moment the paper gives way and the orange falls straight down to the stone slabs in a blink. The camera tips down with it. The orange makes one small hop and rolls away quickly to the right, turning over and over, until it leaves the picture on the right within two seconds. The person's other hand closes over the torn corner and holds the other oranges in the bag. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nPaper tearing, one soft thud of fruit on stone, the orange rolling over the slabs, a quiet market far away.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4,
+      "type": "MarkdownNote",
+      "pos": [
+        910,
+        880
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 3: The long stairs",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-03.jpg  \n**Seed:** 102  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action at normal speed, one continuous shot from the top of a long old stone staircase in a hillside town. One single round orange lies close to the camera on the top step, on the left. In the first moment it rolls over the edge and hops down the stairs toward the lower right, three steps every second, each hop a little quicker and longer than the last. It turns over quickly in every hop, stays round as a ball, lands on the flat of each step and gets smaller and smaller as it moves away, until it is a small dot far below at the end. It travels alone: behind it the steps lie empty and quiet in the sun. The camera stands still. Houses with blue shutters, the small square far below. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange hopping down stone steps, each soft knock a little quicker than the last, birds, light wind.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-03.jpg  \n**Seed:** 102  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action at normal speed, one continuous shot from the top of a long old stone staircase in a hillside town. One single round orange lies close to the camera on the top step, on the left. In the first moment it rolls over the edge and hops down the stairs toward the lower right, three steps every second, each hop a little quicker and longer than the last. It turns over quickly in every hop, stays round as a ball, lands on the flat of each step and gets smaller and smaller as it moves away, until it is a small dot far below at the end. It travels alone: behind it the steps lie empty and quiet in the sun. The camera stands still. Houses with blue shutters, the small square far below. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange hopping down stone steps, each soft knock a little quicker than the last, birds, light wind.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 5,
+      "type": "MarkdownNote",
+      "pos": [
+        1685,
+        880
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 4: The bowl is filled",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-04.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous close shot at a small round table with a white cloth on an old stone square. A wide blue bowl holds four oranges, two on the left and two on the right, and its middle is empty. Two old hands in dark blue sleeves hold the rim on the left. The front hand lets go of the rim, feels its way over the white cloth beside the bowl with open fingers, once to the left and once back, finds the cloth bare and comes to rest there. The other hand stays on the rim. The bowl and the four oranges lie still. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nA hand brushing over a linen cloth, a cup set down far away, a quiet square in the morning.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-04.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous close shot at a small round table with a white cloth on an old stone square. A wide blue bowl holds four oranges, two on the left and two on the right, and its middle is empty. Two old hands in dark blue sleeves hold the rim on the left. The front hand lets go of the rim, feels its way over the white cloth beside the bowl with open fingers, once to the left and once back, finds the cloth bare and comes to rest there. The other hand stays on the rim. The bowl and the four oranges lie still. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nA hand brushing over a linen cloth, a cup set down far away, a quiet square in the morning.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "pos": [
+        2460,
+        880
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 5: The short stairs",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-05.jpg  \n**Seed:** 101  \n**Steps:** 20, with the speed LoRA bypassed\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous close shot at step height on worn old stone stairs. One orange lies on the step, on the left. In the first moment it starts to roll to the right across the step, turning over once on its way, and reaches the edge in half a second. It drops to the next step in a blink, lands with a small hop, rolls on to the right over that step in half a second, drops again and leaves the picture on the right. Its dimples and spots turn with every roll. After it has gone, the empty steps lie in the sun. The camera stands still. Pale honey-coloured limestone. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling on stone, a soft thud, rolling again, another soft thud, then only birds.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-05.jpg  \n**Seed:** 101  \n**Steps:** 20, with the speed LoRA bypassed\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous close shot at step height on worn old stone stairs. One orange lies on the step, on the left. In the first moment it starts to roll to the right across the step, turning over once on its way, and reaches the edge in half a second. It drops to the next step in a blink, lands with a small hop, rolls on to the right over that step in half a second, drops again and leaves the picture on the right. Its dimples and spots turn with every roll. After it has gone, the empty steps lie in the sun. The camera stands still. Pale honey-coloured limestone. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling on stone, a soft thud, rolling again, another soft thud, then only birds.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#4a3518",
+      "bgcolor": "#5a4020"
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        -640,
+        1255
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 6: The cat",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-06.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous shot low above a broad old stone step in front of a blue door. One orange lies on the front edge of the step, on the left. In the first moment it starts to roll to the right along the front edge, fast, turning over and over, and shoots past in front of a sitting tabby cat in less than one second. The cat holds one front paw lifted. The paw comes down fast on the stone just behind the orange, a moment too late. The orange rolls on and leaves the picture on the right. The cat turns its head to the right, looks after it and stays sitting. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling fast on stone, one soft pat of a paw, birds far away.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-06.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous shot low above a broad old stone step in front of a blue door. One orange lies on the front edge of the step, on the left. In the first moment it starts to roll to the right along the front edge, fast, turning over and over, and shoots past in front of a sitting tabby cat in less than one second. The cat holds one front paw lifted. The paw comes down fast on the stone just behind the orange, a moment too late. The orange rolls on and leaves the picture on the right. The cat turns its head to the right, looks after it and stays sitting. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling fast on stone, one soft pat of a paw, birds far away.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 8,
+      "type": "MarkdownNote",
+      "pos": [
+        135,
+        1255
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 7: The café tables",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-07.jpg  \n**Seed:** 101  \n**Steps:** 20, with the speed LoRA bypassed\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous tracking shot just above the stone ground in front of a small cafe. One orange rolls quickly to the right, turning over and over, and the camera travels beside it at the same speed, so the orange stays in the left half of the picture. Behind it the dark metal legs of chairs and tables along the wall slide past to the left one after another, two chairs every second, then the shoes of a guest in dark clothes who sits with their back to us. At the very end the orange gets ahead of the camera and leaves the picture on the right. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling over stone slabs, cups far away, birds.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-07.jpg  \n**Seed:** 101  \n**Steps:** 20, with the speed LoRA bypassed\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous tracking shot just above the stone ground in front of a small cafe. One orange rolls quickly to the right, turning over and over, and the camera travels beside it at the same speed, so the orange stays in the left half of the picture. Behind it the dark metal legs of chairs and tables along the wall slide past to the left one after another, two chairs every second, then the shoes of a guest in dark clothes who sits with their back to us. At the very end the orange gets ahead of the camera and leaves the picture on the right. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling over stone slabs, cups far away, birds.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#4a3518",
+      "bgcolor": "#5a4020"
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        910,
+        1255
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 8: The bicycle",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-08.png  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous side shot of an old green bicycle leaning against a honey-coloured stone wall. One orange lies on the stone ground in front of the front wheel, on the left. In the first moment it starts to roll to the right, fast, turning over and over. It passes from the front wheel on the left to the back wheel on the right in less than one second and rolls on out of the picture on the right. The bicycle stands still on its two round wheels, and the lane lies quiet in the sun. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling over uneven stone, then only birds and light wind in a quiet lane.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-08.png  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous side shot of an old green bicycle leaning against a honey-coloured stone wall. One orange lies on the stone ground in front of the front wheel, on the left. In the first moment it starts to roll to the right, fast, turning over and over. It passes from the front wheel on the left to the back wheel on the right in less than one second and rolls on out of the picture on the right. The bicycle stands still on its two round wheels, and the lane lies quiet in the sun. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling over uneven stone, then only birds and light wind in a quiet lane.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 10,
+      "type": "MarkdownNote",
+      "pos": [
+        1685,
+        1255
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 9: The steep lane",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-09.jpg  \n**Seed:** 101  \n**Steps:** 20, with the speed LoRA bypassed\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous fast tracking shot across a steep cobbled lane that falls from the upper left to the lower right. One orange races down the lane to the right, bouncing from cobble to cobble, four low hops every second, spinning fast. The camera races along beside it at the same speed, so the orange stays in the left half of the picture while the cobbles, the pale blue door and the shutters of the old houses rush past to the left. Light and long shadows flick over the orange. At the very end the orange gets ahead of the camera and leaves the picture on the right. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nQuick hard knocks of an orange bouncing over cobblestones, faster and faster, wind rushing by.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-09.jpg  \n**Seed:** 101  \n**Steps:** 20, with the speed LoRA bypassed\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous fast tracking shot across a steep cobbled lane that falls from the upper left to the lower right. One orange races down the lane to the right, bouncing from cobble to cobble, four low hops every second, spinning fast. The camera races along beside it at the same speed, so the orange stays in the left half of the picture while the cobbles, the pale blue door and the shutters of the old houses rush past to the left. Light and long shadows flick over the orange. At the very end the orange gets ahead of the camera and leaves the picture on the right. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nQuick hard knocks of an orange bouncing over cobblestones, faster and faster, wind rushing by.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#4a3518",
+      "bgcolor": "#5a4020"
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "pos": [
+        2460,
+        1255
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 10: Over the roof edge",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-10.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous wide shot of a low honey-coloured stone house on a terrace above a wide valley. One orange lies on the stone edge of the roof against the sky. In the first moment it starts to roll to the right along the edge of the roof, turning over and over, for two seconds, past the door and the window below, until it is above the right third of the red and white striped awning. There it tips over the edge, falls onto the striped cloth in a blink, and the cloth gives a little under it. The old woman with short white hair in a dark blue cardigan stands beside the table with her back to the house and looks out over the valley. On the white tablecloth stands the blue bowl with its oranges, still. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling along a stone ledge, then one dull thump on stretched cloth, a far bell, birds.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-10.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous wide shot of a low honey-coloured stone house on a terrace above a wide valley. One orange lies on the stone edge of the roof against the sky. In the first moment it starts to roll to the right along the edge of the roof, turning over and over, for two seconds, past the door and the window below, until it is above the right third of the red and white striped awning. There it tips over the edge, falls onto the striped cloth in a blink, and the cloth gives a little under it. The old woman with short white hair in a dark blue cardigan stands beside the table with her back to the house and looks out over the valley. On the white tablecloth stands the blue bowl with its oranges, still. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling along a stone ledge, then one dull thump on stretched cloth, a far bell, birds.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        -640,
+        1630
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 11: The awning",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-11.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous close shot along a sloping red and white striped awning. One orange lies on the cloth, on the left. In the first moment it starts to roll down the cloth toward the lower right, fast, turning over and over, and the cloth gives a little under it. In less than one second it reaches the white bar at the front edge, rolls over it at once and drops out of the picture below. The scalloped border sways after it and comes to rest. The camera stands still. The old square lies out of focus behind. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling fast down stretched cloth, a light knock on a metal bar, then birds.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-11.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous close shot along a sloping red and white striped awning. One orange lies on the cloth, on the left. In the first moment it starts to roll down the cloth toward the lower right, fast, turning over and over, and the cloth gives a little under it. In less than one second it reaches the white bar at the front edge, rolls over it at once and drops out of the picture below. The scalloped border sways after it and comes to rest. The camera stands still. The old square lies out of focus behind. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nAn orange rolling fast down stretched cloth, a light knock on a metal bar, then birds.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "MarkdownNote",
+      "pos": [
+        135,
+        1630
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 12: Into the bowl",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-12.jpg  \n**Seed:** 102  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action at normal speed, one continuous close shot of a wide blue bowl on a small round table with a white cloth. Four oranges lie in the bowl, two on the left and two on the right, with an empty place in the middle. A fifth orange is falling fast, right above the empty place. In the first moment it hits the bottom of the bowl in the empty place with one short heavy knock and stays there, in the middle between the other four. The bowl shakes once under the hit and stands still. From then on all five oranges lie at rest in the bowl, and the table lies quiet in the sun until the end. The camera stands still. The old square lies out of focus behind. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nOne short knock of fruit in a ceramic bowl, the bowl rocking once on the table, then a quiet square with birds.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-12.jpg  \n**Seed:** 102  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action at normal speed, one continuous close shot of a wide blue bowl on a small round table with a white cloth. Four oranges lie in the bowl, two on the left and two on the right, with an empty place in the middle. A fifth orange is falling fast, right above the empty place. In the first moment it hits the bottom of the bowl in the empty place with one short heavy knock and stays there, in the middle between the other four. The bowl shakes once under the hit and stands still. From then on all five oranges lie at rest in the bowl, and the table lies quiet in the sun until the end. The camera stands still. The old square lies out of focus behind. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nOne short knock of fruit in a ceramic bowl, the bowl rocking once on the table, then a quiet square with birds.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 14,
+      "type": "MarkdownNote",
+      "pos": [
+        910,
+        1630
+      ],
+      "size": [
+        750,
+        330
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Shot 13: She looks up",
+      "widgets_values": [
+        "**Start picture:** the-orange-start-13.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous shot of an old woman with short white hair and a dark blue cardigan. She stands behind a small round table with a white cloth, both hands on the edge of the table, and looks down at the wide blue bowl with five oranges in front of her. She looks at the oranges for a second, then lifts her head and looks up at the striped awning above her, then back down at the bowl, and a slow warm smile spreads over her face. Her hands stay on the table and the five oranges lie still. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nA quiet square in the morning, a far bell, birds, the soft rustle of a cardigan.\n\nnon_diegetic_music:\nN/A\n```"
+      ],
+      "widgets_values_named": {
+        "text": "**Start picture:** the-orange-start-13.jpg  \n**Seed:** 101  \n**Steps:** 8, with the speed LoRA\n\n```\nintegrated_multimodal_description:\n[Shot 1] Live-action, one continuous shot of an old woman with short white hair and a dark blue cardigan. She stands behind a small round table with a white cloth, both hands on the edge of the table, and looks down at the wide blue bowl with five oranges in front of her. She looks at the oranges for a second, then lifts her head and looks up at the striped awning above her, then back down at the bowl, and a slow warm smile spreads over her face. Her hands stay on the table and the five oranges lie still. The camera stands still. Low early morning sun from the right, long soft shadows to the left.\n\noverall_soundscape:\nA quiet square in the morning, a far bell, birds, the soft rustle of a cardigan.\n\nnon_diegetic_music:\nN/A\n```"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      "clip",
+      0,
+      "cond",
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      "vae",
+      0,
+      "cond",
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      "image",
+      0,
+      "cond",
+      6,
+      "IMAGE"
+    ],
+    [
+      4,
+      "samp",
+      0,
+      "dec",
+      0,
+      "LATENT"
+    ],
+    [
+      5,
+      "vae",
+      0,
+      "dec",
+      1,
+      "VAE"
+    ],
+    [
+      6,
+      "samp",
+      0,
+      "adec",
+      0,
+      "LATENT"
+    ],
+    [
+      7,
+      "avae",
+      0,
+      "adec",
+      1,
+      "VAE"
+    ],
+    [
+      8,
+      "dec",
+      0,
+      "video",
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      "adec",
+      0,
+      "video",
+      2,
+      "AUDIO"
+    ],
+    [
+      10,
+      "video",
+      0,
+      "save",
+      0,
+      "VIDEO"
+    ],
+    [
+      11,
+      "unet",
+      0,
+      "lora",
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      "lora",
+      0,
+      "sched",
+      0,
+      "MODEL"
+    ],
+    [
+      13,
+      "lora",
+      0,
+      "guide",
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      "cond",
+      0,
+      "guide",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      "noise",
+      0,
+      "samp",
+      0,
+      "NOISE"
+    ],
+    [
+      16,
+      "guide",
+      0,
+      "samp",
+      1,
+      "GUIDER"
+    ],
+    [
+      17,
+      "sampler",
+      0,
+      "samp",
+      2,
+      "SAMPLER"
+    ],
+    [
+      18,
+      "sched",
+      0,
+      "samp",
+      3,
+      "SIGMAS"
+    ],
+    [
+      19,
+      "cond",
+      1,
+      "samp",
+      4,
+      "LATENT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1. Five files",
+      "bounding": [
+        -20,
+        -20,
+        520,
+        760
+      ],
+      "color": "#5f7f8c",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2. The start picture",
+      "bounding": [
+        520,
+        250,
+        500,
+        490
+      ],
+      "color": "#3f9f78",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3. The words: what moves, how fast, the camera, the sound",
+      "bounding": [
+        1040,
+        250,
+        600,
+        490
+      ],
+      "color": "#3f9f78",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4. Steps and seed",
+      "bounding": [
+        1660,
+        -20,
+        380,
+        760
+      ],
+      "color": "#5f7f8c",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "5. Picture and sound",
+      "bounding": [
+        2060,
+        -20,
+        1180,
+        760
+      ],
+      "color": "#5f7f8c",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "The thirteen shots of the film",
+      "bounding": [
+        -660,
+        800,
+        3900,
+        1210
+      ],
+      "color": "#b8803a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}
